@@ -1,0 +1,20 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: sistema_db
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  php:
+    build: .
+    container_name: php_app
+    ports:
+      - "8080:80"  # ESTA LINHA É A QUE FAZ A PORTA APARECER
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
